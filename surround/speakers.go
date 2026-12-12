@@ -7,7 +7,7 @@ import (
 	"errors"
 	"math"
 
-	"github.com/cssbruno/audio3d"
+	"github.com/trogonengine/audio3d"
 )
 
 // Layout selects a speaker geometry. Angles in these presets are nominal;

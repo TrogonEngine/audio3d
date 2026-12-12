@@ -4,7 +4,7 @@ import (
 	"errors"
 	"math"
 
-	"github.com/cssbruno/audio3d"
+	"github.com/trogonengine/audio3d"
 )
 
 // Response is a directional pair of time-domain head-related impulse

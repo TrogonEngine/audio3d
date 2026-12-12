@@ -6,7 +6,7 @@ import (
 	"errors"
 	"math"
 
-	"github.com/cssbruno/audio3d"
+	"github.com/trogonengine/audio3d"
 )
 
 // ErrRate indicates a sample rate outside the supported range of 8–384 kHz.

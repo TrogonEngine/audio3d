@@ -5,6 +5,10 @@ adds interleaved float32 samples to a shared output buffer. Use a playback
 library such as [gogpu/audio](https://github.com/gogpu/audio) to send the
 mix to a device.
 
+## Installation
+
+Run `go get github.com/trogonengine/audio3d` in your module. Import the root package for positioning and Doppler, `github.com/trogonengine/audio3d/binaural` for headphones and `github.com/trogonengine/audio3d/surround` for speakers. The library has no dependency on the Trogon engine.
+
 ## Playback
 
 1. Use [Listener.Locate](positioning.md) to compute a source's direction and distance gain. Positions are in metres.

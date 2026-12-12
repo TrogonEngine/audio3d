@@ -1,7 +1,7 @@
 package surround
 
 import (
-	"github.com/cssbruno/audio3d"
+	"github.com/trogonengine/audio3d"
 	"math"
 	"slices"
 	"testing"

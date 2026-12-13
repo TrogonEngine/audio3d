@@ -275,8 +275,8 @@ func TestDopplerControl(t *testing.T) {
 }
 
 func BenchmarkDoppler(b *testing.B) {
-	for _, ratio := range []float64{1, 1.25} {
-		b.Run(map[float64]string{1: "unity", 1.25: "pitch"}[ratio], func(b *testing.B) {
+	for _, ratio := range []float64{1, 1.25, .8, 1.3} {
+		b.Run(map[float64]string{1: "unity", 1.25: "pitch", .8: "down", 1.3: "up"}[ratio], func(b *testing.B) {
 			r := newDoppler(b, readFunc(func(dst []float32) (int, error) { clear(dst); return len(dst), nil }), ratio)
 			buf := make([]float32, 512)
 			b.ReportAllocs()

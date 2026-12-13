@@ -204,12 +204,22 @@ func (r *DopplerReader) interpolate() float32 {
 	band := float64(max(0, r.step-dopplerUnit)) * (float64(dopplerBands) / dopplerUnit)
 	p, b := int(phase), min(dopplerBands-1, int(band))
 	u, v := float32(phase-float64(p)), float32(band-float64(b))
-	k0, k1 := &dopplerFilters[b], &dopplerFilters[b+1]
-	samples := r.pcm[r.pos-(dopplerRadius-1) : r.pos+dopplerRadius+1]
+	samples := (*[2 * dopplerRadius]float32)(r.pcm[r.pos-(dopplerRadius-1) : r.pos+dopplerRadius+1])
+	a0, a1 := &dopplerFilters[b][p], &dopplerFilters[b][p+1]
 	var sum float32
+	if v == 0 {
+		// At most unity speed, or exactly on a band: a+v*(c-a) is a but
+		// for the sign of a zero, which cannot change sum, a sum of
+		// finite terms that starts at +0.
+		for i, x := range samples {
+			sum += x * (a0[i] + u*(a1[i]-a0[i]))
+		}
+		return min(1, max(-1, sum))
+	}
+	c0, c1 := &dopplerFilters[b+1][p], &dopplerFilters[b+1][p+1]
 	for i, x := range samples {
-		a := k0[p][i] + u*(k0[p+1][i]-k0[p][i])
-		c := k1[p][i] + u*(k1[p+1][i]-k1[p][i])
+		a := a0[i] + u*(a1[i]-a0[i])
+		c := c0[i] + u*(c1[i]-c0[i])
 		sum += x * (a + v*(c-a))
 	}
 	return min(1, max(-1, sum))

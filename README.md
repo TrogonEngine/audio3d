@@ -11,3 +11,9 @@ go get github.com/trogonengine/audio3d
 3. Connect the reader and renderer with `NewVoice` and update `SetCue` as positions change. For manual mixing, clear the interleaved float32 buffer once, mix all voices, then limit the output.
 
 [Playback example](playback_test.go) · [License](LICENSE) · `go test ./...`
+
+## Releases
+
+This module has its own [version](VERSION). A release tag must match that file. The [SDK](https://github.com/TrogonEngine/trogon) tests compatible updates before adopting them.
+
+[Changelog](CHANGELOG.md) · [Release policy](https://github.com/TrogonEngine/trogon/blob/main/docs/versions.md)

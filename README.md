@@ -2,7 +2,7 @@
 
 Turn mono sounds into stereo, [headphone](binaural) or [surround](surround) audio that follows a position in the world. Your program handles decoding, sample rates and playback.
 
-[Guide](https://trogonengine.github.io/guide/#audio3d) · [All modules](https://trogonengine.github.io/#modules) · [Changelog](CHANGELOG.md)
+[Documentation](https://trogonengine.github.io/docs/audio3d/) · [All modules](https://trogonengine.github.io/docs/#modules) · [Changelog](CHANGELOG.md)
 
 ## Install
 

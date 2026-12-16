@@ -1,19 +1,44 @@
 # Trogon Audio3D
 
-Mix mono PCM into stereo, [headphones](binaural) or [surround speakers](surround) with Go 1.25+. The host handles decoding, sample rates and playback.
+Turn mono sounds into stereo, [headphone](binaural) or [surround](surround) audio that follows a position in the world. Your program handles decoding, sample rates and playback.
+
+[Guide](https://trogonengine.github.io/guide/#audio3d) · [All modules](https://trogonengine.github.io/#modules) · [Changelog](CHANGELOG.md)
+
+## Install
 
 ```sh
-go get github.com/trogonengine/audio3d
+go get github.com/trogonengine/audio3d@latest
 ```
 
-1. Use [Listener.Locate](positioning.md) for direction and gain. Positions use metres, angles use radians and zero gain is silent.
-2. Give each emitter its own renderer. For moving sources, insert a [DopplerReader](doppler.md) before it.
-3. Connect the reader and renderer with `NewVoice` and update `SetCue` as positions change. For manual mixing, clear the interleaved float32 buffer once, mix all voices, then limit the output.
+Needs Go 1.25 or later.
 
-[Playback example](playback_test.go) · [License](LICENSE) · `go test ./...`
+## Place a sound
 
-## Releases
+```go
+headphones, err := binaural.New(48000)
+listener := audio3d.Listener{}
+cue, err := listener.Locate(audio3d.Point{Position: audio3d.Vec3{X: 3, Z: -4}, Gain: 0.8})
 
-This module has its own [version](VERSION). A release tag must match that file. The [SDK](https://github.com/TrogonEngine/trogon) tests compatible updates before adopting them.
+voice, err := audio3d.NewVoice(footsteps, headphones, cue) // footsteps is your mono audio3d.Reader
+mix := make([]float32, 2*512)                              // 512 interleaved stereo frames
+n, err := voice.ReadFloat32s(mix)
+```
 
-[Changelog](CHANGELOG.md) · [Release policy](https://github.com/TrogonEngine/trogon/blob/main/docs/versions.md)
+- Positions use metres and angles use radians. Zero gain is silent. See [positioning](positioning.md).
+- Give each emitter its own renderer, and call `SetCue` as it moves.
+- For a moving source, put a [DopplerReader](doppler.md) before the renderer.
+- To mix by hand, clear the interleaved buffer once, mix every voice, then limit the output.
+
+The [playback test](playback_test.go) runs the whole path.
+
+## Test
+
+```sh
+go test ./...
+```
+
+## Releases and license
+
+Trogon is before 1.0, so a release can change an API or a file format in place. Each module has its own [version](VERSION) and tag. The [SDK](https://github.com/TrogonEngine/trogon) tests updates before it adopts them. See the [release policy](https://github.com/TrogonEngine/trogon/blob/main/docs/versions.md).
+
+[MIT](LICENSE).
